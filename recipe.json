@@ -1,0 +1,73 @@
+{
+  "id": "apick-skill-site-seo-brief",
+  "bin": "skill-site-seo-brief",
+  "title": "사이트 SEO 점검 스킬",
+  "description": "URL 의 메타데이터와 링크 구조를 함께 읽어 제목·설명 길이와 링크 수를 점검합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "meta",
+      "endpoint": "/rest/web_metadata",
+      "params": {
+        "url": "{input}"
+      }
+    },
+    {
+      "id": "lnk",
+      "endpoint": "/rest/web_links",
+      "params": {
+        "url": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "제목",
+      "path": [
+        "title"
+      ],
+      "step": "meta"
+    },
+    {
+      "name": "제목 길이",
+      "path": [
+        "title"
+      ],
+      "step": "meta",
+      "fmt": "len"
+    },
+    {
+      "name": "설명 길이",
+      "path": [
+        "description"
+      ],
+      "step": "meta",
+      "fmt": "len"
+    },
+    {
+      "name": "링크 수",
+      "path": [
+        "links"
+      ],
+      "step": "lnk",
+      "fmt": "count"
+    }
+  ],
+  "flags": [
+    {
+      "label": "제목 길이 초과",
+      "when": [
+        {
+          "col": "제목 길이",
+          "op": "gt",
+          "value": 60
+        }
+      ]
+    }
+  ]
+}

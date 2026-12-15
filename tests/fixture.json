@@ -1,0 +1,48 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "https://example.com"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/web_metadata": {
+      "title": "예시 사이트 - 홈",
+      "description": "예시 사이트 소개",
+      "cost": 10
+    },
+    "/rest/web_links": {
+      "links": [
+        {
+          "url": "https://example.com/a"
+        },
+        {
+          "url": "https://example.com/b"
+        }
+      ],
+      "cost": 10
+    }
+  },
+  "expect": {
+    "제목": "예시 사이트 - 홈",
+    "링크 수": 2
+  },
+  "expectedRows": [
+    {
+      "입력값": "https://example.com",
+      "제목": "예시 사이트 - 홈",
+      "제목 길이": 10,
+      "설명 길이": 9,
+      "링크 수": 2,
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/web_metadata",
+    "/rest/web_links"
+  ],
+  "expectedFirstParams": {
+    "url": "https://example.com/"
+  }
+}
